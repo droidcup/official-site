@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://droidcup.org/sitemap.xml
