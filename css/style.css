@@ -1,0 +1,158 @@
+:root {
+  --red: #a00a1e;
+  --red-dark: #7f0717;
+  --ink: #1b1d23;
+  --muted: #5a5d67;
+  --line: #dcdee3;
+  --ground: #f3f4f6;
+  --panel: #ffffff; /* ต้องเป็นขาวล้วน เพราะพื้นของโลโก้ GIF เป็นสีขาว */
+  --width: 1120px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --pad: clamp(20px, 3vw, 36px);
+  --space: 20px; /* ระยะห่างระหว่างกรอบ */
+  --radius: 6px;
+  --radius-small: 4px;
+  --font: "Ubuntu Sans", Ubuntu, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--ground); color: var(--ink); font: 1rem/1.75 var(--font); }
+
+img { display: block; max-width: 100%; }
+a { color: var(--red); text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+h1, h2, h3 { font-weight: 600; line-height: 1.4; text-wrap: balance; }
+h1 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
+h2 { font-size: 1.375rem; color: var(--red); }
+h3 { font-size: 1.0625rem; }
+
+/* แถบบน */
+.top { background: var(--panel); border-top: 3px solid var(--red); border-bottom: 1px solid var(--line); }
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0 32px;
+  max-width: calc(var(--width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+}
+.logo img { width: 158px; height: auto; aspect-ratio: 1162 / 206; margin-left: -4px; }
+nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin-left: auto; }
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font: 500 .9375rem var(--font);
+  text-decoration: none;
+}
+nav a:hover { color: var(--red); text-decoration: underline; }
+
+main {
+  display: grid;
+  gap: var(--space);
+  max-width: calc(var(--width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--space) var(--gutter) 48px;
+}
+
+/* ภาพเปิด */
+.open { overflow: hidden; border-radius: var(--radius); background: var(--ink); }
+.open img { width: 100%; height: clamp(210px, 32vw, 380px); object-fit: cover; object-position: 75% 55%; }
+.open h1 { padding: 16px var(--pad); color: #fff; }
+
+/* กรอบของแต่ละส่วน */
+.part {
+  padding: var(--pad);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  scroll-margin-top: 16px;
+}
+.part h2 + p, .part p + p { margin-top: 12px; }
+
+/* ข้อความคู่กับรูป */
+.two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 40px; align-items: start; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.picture, .photos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-small);
+}
+
+/* รายการ - เช่น หลักสามประการ */
+.part ul { display: grid; gap: 8px; margin-top: 12px; padding: 0; list-style: none; }
+.part li { padding: 8px 16px; background: var(--ground); border-left: 3px solid var(--red); font-weight: 600; }
+
+/* การแข่งขันแต่ละปี */
+.edition {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 8px 24px;
+  align-items: start;
+  margin-top: 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  color: var(--ink);
+  text-decoration: none;
+}
+.edition + .edition { margin-top: 12px; }
+.edition:hover { border-color: var(--red); color: var(--ink); }
+.year { color: var(--red); font: 600 1.75rem/1 var(--font); padding-top: 1px; }
+.edition dl { display: grid; grid-template-columns: auto 1fr; gap: 0 20px; margin-top: 8px; font-size: .9375rem; }
+.edition dt { color: var(--muted); }
+.edition dd { margin: 0; }
+.go {
+  align-self: center;
+  padding: 9px 18px;
+  background: var(--red);
+  border-radius: var(--radius-small);
+  color: #fff;
+  font: 600 .9375rem/1.5 var(--font);
+}
+.edition:hover .go { background: var(--red-dark); }
+
+/* ประกาศ */
+.notice {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 4px 24px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+.notice time { color: var(--muted); font-size: .9375rem; }
+.notice p { max-width: 46em; margin-top: 4px; }
+
+/* ติดต่อ */
+.contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin-top: 16px; }
+.part .contact-list p { margin: 0; padding: 12px 18px; background: var(--ground); border-radius: var(--radius-small); }
+
+/* ท้ายเว็บ */
+footer { padding: 20px var(--gutter); background: var(--ink); color: #d9dbe1; font-size: .875rem; text-align: center; }
+footer strong { color: #fff; font-weight: 600; }
+
+/* แท็บเล็ต */
+@media (max-width: 860px) {
+  .edition { grid-template-columns: 80px minmax(0, 1fr); }
+  .go { grid-column: 2; justify-self: start; margin-top: 4px; }
+}
+
+/* โทรศัพท์ */
+@media (max-width: 640px) {
+  .two, .notice { grid-template-columns: minmax(0, 1fr); }
+  .bar { flex-wrap: wrap; justify-content: space-between; padding-bottom: 4px; }
+  nav { width: 100%; margin: 0; gap: 0 10px; }
+  nav a { min-height: 40px; font-size: .8125rem; }
+  .edition { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .go { grid-column: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
